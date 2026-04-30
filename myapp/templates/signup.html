@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Password Manager</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+    <!-- Same Header -->
+    <nav class="header">
+        <h1>Create Account</h1>
+    </nav>
+
+    <div class="hero">
+
+        <!-- Reusing input-box -->
+        <div class="input-box">
+            <form method="POST" action="/signup/">
+                {% csrf_token %}
+
+                <input type="text" name="username" placeholder="Enter Username" required>
+                <input type="email" name="email" placeholder="Enter Email Address" required>
+                <input type="password" name="password" placeholder="Enter Password" required>
+                <button type="submit">Register</button>
+            </form>
+        </div>
+
+        <!-- Message -->
+        {% if message %}
+            <div class="message-div">
+                {{ message }}
+            </div>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Generator & Manager</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <nav class="header">
+        <h1>Password Generator & Manager</h1>
+    </nav>
+    <div class="hero">
+        <div class="input-box">
+        <form action="" class="input" method="post">
+            {% csrf_token %}
+            <input type="text" name="platform" placeholder="Enter Platform Name">
+            <input type="text" name="username"
+            placeholder="Enter User Name">
+            <input type="text" name="email" placeholder="Enter Email Address">
+            <br><br>
+            <button type="submit" name="action" value="save">Save</button>
+        </form>
+        </div>
+        <div class="search-box">
+            <form action="" method="post">
+                {% csrf_token %}
+                <input type="text" name="search" placeholder="Enter Platform Name">
+                <button type="submit" name="action" value="search">Search</button>
+            </form>
+        </div>
+        <hr>
+    </div>
+    {% if results %}
+<div class="result-box">
+    <h3>Result Found:</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Platform</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Password</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in results %}
+            <tr>
+                <td>{{ item.platform }}</td>
+                <td>{{ item.username }}</td>
+                <td>{{ item.email }}</td>
+                <td style="color: #d63384; font-weight: bold;">{{ item.password }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% elif message and not results %}
+    <p style="text-align: center; color: red;">{{ message }}</p>
+{% endif %}
+</body>
+</html>

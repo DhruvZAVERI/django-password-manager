@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Password Manager</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+    <!-- Same Header -->
+    <nav class="header">
+        <h1>Login</h1>
+    </nav>
+
+    <div class="hero">
+
+        <!-- Login Box (reusing input-box) -->
+        <div class="input-box">
+            <form method="POST">
+                {% csrf_token %}
+
+                <input type="text" name="username" placeholder="Enter Username" required>
+                <input type="password" name="password" placeholder="Enter Password" required>
+
+                <button type="submit">Login</button>
+            </form>
+        </div>
+        <p>Don't have an account? <a href="/signup/">Signup</a></p>
+
+        <!-- Optional Message -->
+        {% if message %}
+            <div class="message-div">
+                {{ message }}
+            </div>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
